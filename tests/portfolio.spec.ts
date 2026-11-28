@@ -19,7 +19,7 @@ test('homepage renders its main content', async ({ page }) => {
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Abdelrahman Mosad.', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download CV', exact: true })).toHaveAttribute('href', '/Abdelrahman-Mosad-CV.pdf');
+  await expect(page.getByRole('link', { name: 'Download CV', exact: true })).toHaveAttribute('href', '/Abdelrahman%20Mosad%20-%20Full-Stack%20Developer.pdf');
 });
 
 for (const [slug, name] of projectRoutes) {
