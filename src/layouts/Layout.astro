@@ -5,11 +5,91 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
+import type { Project } from '../types/project';
+
 const {
-  title = 'Abdelrahman Mosad | Full-Stack Developer',
-  description = 'Portfolio of Abdelrahman Mosad, a Java and Spring Boot full-stack developer. REST APIs, microservices, Angular interfaces, plus a CV and contact details.',
+  title = 'Abdelrahman Mosad | Full-Stack Java Developer (Spring Boot)',
+  description = 'Full-stack Java developer in Egypt. I build Spring Boot REST APIs and microservices with Angular front ends. Based in Cairo–Giza, open to full-stack roles.',
   home = false,
+  project,
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://abdalrahman.tech');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.jpg', site).href;
+const portrait = new URL('/images/abdelrahman-mosad-transparent.png', site).href;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${site.href}#person`,
+  name: 'Abdelrahman Mosad',
+  // The domain uses the "Abdalrahman" spelling, which people also search for.
+  alternateName: ['Abdalrahman Mosad', 'Abdalrhman Mosad'],
+  url: site.href,
+  image: portrait,
+  jobTitle: 'Full-Stack Java Developer',
+  description:
+    'Full-stack Java developer working with Spring Boot, Spring Security, Kafka, PostgreSQL and Angular.',
+  email: 'mailto:bodymosad67@gmail.com',
+  address: { '@type': 'PostalAddress', addressCountry: 'EG' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'MTI University' },
+  knowsAbout: [
+    'Java',
+    'Spring Boot',
+    'Spring Security',
+    'Spring Data JPA',
+    'Spring Cloud',
+    'Apache Kafka',
+    'REST APIs',
+    'Microservices',
+    'PostgreSQL',
+    'Angular',
+    'Docker',
+  ],
+  sameAs: [
+    'https://github.com/bedo-morad',
+    'https://www.linkedin.com/in/abdelrahman-mosad',
+  ],
+};
+
+const structuredData = project
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        person,
+        {
+          '@type': 'CreativeWork',
+          name: project.name,
+          description: project.summary,
+          url: canonical,
+          keywords: [...project.tech, project.category].join(', '),
+          author: { '@id': person['@id'] },
+          ...(project.repos[0] ? { codeRepository: project.repos[0].url } : {}),
+        },
+      ],
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        person,
+        {
+          '@type': 'WebSite',
+          '@id': `${site.href}#website`,
+          url: site.href,
+          name: 'Abdelrahman Mosad',
+          inLanguage: 'en',
+          publisher: { '@id': person['@id'] },
+        },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${canonical}#page`,
+          url: canonical,
+          name: title,
+          inLanguage: 'en',
+          mainEntity: { '@id': person['@id'] },
+        },
+      ],
+    };
 const navigation = [
   ['Home', 'home'],
   ['About', 'about'],
@@ -26,13 +106,46 @@ const navigation = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content="Abdelrahman Mosad" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
     <meta name="theme-color" content="#20232e" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Abdelrahman Mosad" />
+    <meta property="og:type" content={project ? 'article' : 'website'} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Abdelrahman Mosad, full-stack Java developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Abdelrahman Mosad, full-stack Java developer"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="3a9bb312-4371-4b9e-b281-ccd9f426d9ed"></script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="3a9bb312-4371-4b9e-b281-ccd9f426d9ed"
+    ></script>
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem('am-theme');

@@ -2,149 +2,6 @@ import type { Project } from './types/project';
 
 export const projects: readonly Project[] = [
   {
-    slug: 'bookverse',
-    diagram: 'bookverse',
-    name: 'BookVerse',
-    category: 'Book sharing',
-    summary:
-      "A social library. Members share their shelves, borrow each other's books, and return them once the owner approves.",
-    tech: ['Spring Boot', 'Angular', 'PostgreSQL', 'Spring Security', 'JWT'],
-    role: 'Solo project',
-    scope: 'Backend and Angular interface',
-    status: 'Prototype. No public demo.',
-    intro:
-      "BookVerse is a social library. Members mark the books they are willing to lend, and other members borrow them. Once a book is out it leaves the owner's collection and stays out until the owner approves the return. Signing up sends an activation email, and nothing on the site works until that link is opened.",
-    features: [
-      [
-        'Accounts with email activation',
-        'Registration sends a link. The account cannot sign in until it is opened.',
-      ],
-      [
-        'Lending and borrowing',
-        'A member marks a book as shared, and it shows up in the collection other members can borrow from.',
-      ],
-      [
-        'Returns need approval',
-        'The reader marks the book as returned, and the owner approves before it becomes available again.',
-      ],
-      [
-        'Feedback on shared books',
-        'Members can leave feedback on books that have been shared.',
-      ],
-    ],
-    architecture:
-      'The Angular app talks to a Spring Boot REST API. The API issues its own JWTs, and Spring Security checks one on every request. JPA maps the entities to PostgreSQL. Docker Compose brings up the database and MailDev, which catches the activation emails while you develop.',
-    repos: [
-      {
-        label: 'BookVerse repository',
-        url: 'https://github.com/bedo-morad/BookVerse',
-      },
-    ],
-    screenshot: null,
-  },
-  {
-    slug: 'easy-buy',
-    diagram: 'easy-buy',
-    name: 'Easy-Buy',
-    category: 'E-commerce backend',
-    summary:
-      'An e-commerce backend split into microservices, with Kafka passing events between them and Keycloak handling login.',
-    tech: [
-      'Java',
-      'Spring Boot',
-      'Spring Cloud',
-      'Kafka',
-      'Keycloak',
-      'PostgreSQL',
-      'MongoDB',
-    ],
-    role: 'Solo project',
-    scope: 'Backend microservices',
-    status: 'Backend project. No public demo.',
-    intro:
-      'Easy-Buy is an e-commerce backend split into eight services. A customer sends an order to the gateway. The order service checks that the customer exists, asks the product service to take the stock out, records the order lines, requests payment, and publishes a confirmation. The notification service picks that up and emails the customer. Keycloak handles login, and the services keep their data in PostgreSQL and MongoDB.',
-    features: [
-      [
-        'Checkout across services',
-        'Creating an order calls the customer and product services, saves the order lines, requests payment, then publishes a Kafka event.',
-      ],
-      [
-        'Stock checked during the purchase',
-        'The product service refuses the order when the quantity is not available, so stock cannot go negative.',
-      ],
-      [
-        'Emails from events',
-        'The notification service consumes order and payment events and sends the matching email template.',
-      ],
-      [
-        'Configuration and discovery',
-        'A config server holds the shared settings and Eureka registers each service, so URLs and ports live in one place.',
-      ],
-    ],
-    architecture:
-      'Requests go through the API gateway, where the Keycloak token check starts. Behind it, each service registers with Eureka and reads its settings from the config server; an order is put together with OpenFeign for the customer lookup and RestTemplate for the product purchase. Payment and order events both go to Kafka, and the notification service turns them into email.',
-    repos: [
-      {
-        label: 'Easy-Buy repository',
-        url: 'https://github.com/bedo-morad/Easy-Buy',
-      },
-    ],
-    screenshot: null,
-  },
-  {
-    slug: 'swiftchat',
-    diagram: 'swiftchat',
-    name: 'SwiftChat',
-    category: 'Real-time messaging',
-    summary:
-      'One-to-one chat with real-time messages, image attachments, and emoji over WebSockets.',
-    tech: [
-      'Spring Boot',
-      'Angular',
-      'PostgreSQL',
-      'Keycloak',
-      'STOMP',
-      'WebSockets',
-    ],
-    role: 'Solo project',
-    scope: 'Backend and Angular interface',
-    status: 'Designed for local development. No public demo.',
-    intro:
-      'SwiftChat is a one-to-one messaging app. You sign in through Keycloak, pick a conversation from the sidebar, and messages arrive without a refresh. Images upload to the backend and are served back in the thread.',
-    features: [
-      [
-        'Per-user message delivery',
-        'Each signed-in user keeps a STOMP subscription open, so a message lands in the open thread and in the sidebar preview at once.',
-      ],
-      [
-        'Presence and read state',
-        'The conversation list shows who is online and how many messages are unread. A message shows as sent, then seen, once the other person opens the thread.',
-      ],
-      [
-        'Images and emoji',
-        'Attach an image to a message; the API stores the file and serves it back. The composer has an emoji picker.',
-      ],
-      [
-        'Accounts through Keycloak',
-        'Keycloak owns the accounts and issues the tokens. The API creates its local user record on first login.',
-      ],
-    ],
-    architecture:
-      "Keycloak authenticates the browser, and the backend syncs the user on first login. The client keeps a STOMP subscription over SockJS for notifications and uses bearer-token REST for everything else. Messages live in PostgreSQL and attachments are written to local storage. The Angular services and models are generated from the API's OpenAPI document with ng-openapi-gen.",
-    repos: [
-      {
-        label: 'SwiftChat repository',
-        url: 'https://github.com/bedo-morad/SwiftChat',
-      },
-    ],
-    screenshot: {
-      src: '/images/swiftchat-workspace.png',
-      alt: 'SwiftChat workspace with a conversation list and welcome screen.',
-      source:
-        'https://github.com/bedo-morad/SwiftChat/blob/master/docs/screenshots/workspace.png',
-    },
-  },
-  {
     slug: 'masa2o-ta7ady',
     diagram: 'masa2o-ta7ady',
     name: 'Masa2o-Ta7ady',
@@ -201,6 +58,149 @@ export const projects: readonly Project[] = [
       source:
         'https://github.com/bedo-morad/Masa2o-Ta7ady/blob/master/docs/screenshots/main-menu.png',
     },
+  },
+  {
+    slug: 'swiftchat',
+    diagram: 'swiftchat',
+    name: 'SwiftChat',
+    category: 'Real-time messaging',
+    summary:
+      'One-to-one chat with real-time messages, image attachments, and emoji over WebSockets.',
+    tech: [
+      'Spring Boot',
+      'Angular',
+      'PostgreSQL',
+      'Keycloak',
+      'STOMP',
+      'WebSockets',
+    ],
+    role: 'Solo project',
+    scope: 'Backend and Angular interface',
+    status: 'Designed for local development. No public demo.',
+    intro:
+      'SwiftChat is a one-to-one messaging app. You sign in through Keycloak, pick a conversation from the sidebar, and messages arrive without a refresh. Images upload to the backend and are served back in the thread.',
+    features: [
+      [
+        'Per-user message delivery',
+        'Each signed-in user keeps a STOMP subscription open, so a message lands in the open thread and in the sidebar preview at once.',
+      ],
+      [
+        'Presence and read state',
+        'The conversation list shows who is online and how many messages are unread. A message shows as sent, then seen, once the other person opens the thread.',
+      ],
+      [
+        'Images and emoji',
+        'Attach an image to a message; the API stores the file and serves it back. The composer has an emoji picker.',
+      ],
+      [
+        'Accounts through Keycloak',
+        'Keycloak owns the accounts and issues the tokens. The API creates its local user record on first login.',
+      ],
+    ],
+    architecture:
+      "Keycloak authenticates the browser, and the backend syncs the user on first login. The client keeps a STOMP subscription over SockJS for notifications and uses bearer-token REST for everything else. Messages live in PostgreSQL and attachments are written to local storage. The Angular services and models are generated from the API's OpenAPI document with ng-openapi-gen.",
+    repos: [
+      {
+        label: 'SwiftChat repository',
+        url: 'https://github.com/bedo-morad/SwiftChat',
+      },
+    ],
+    screenshot: {
+      src: '/images/swiftchat-workspace.png',
+      alt: 'SwiftChat workspace with a conversation list and welcome screen.',
+      source:
+        'https://github.com/bedo-morad/SwiftChat/blob/master/docs/screenshots/workspace.png',
+    },
+  },
+  {
+    slug: 'easy-buy',
+    diagram: 'easy-buy',
+    name: 'Easy-Buy',
+    category: 'E-commerce backend',
+    summary:
+      'An e-commerce backend split into microservices, with Kafka passing events between them and Keycloak handling login.',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'Spring Cloud',
+      'Kafka',
+      'Keycloak',
+      'PostgreSQL',
+      'MongoDB',
+    ],
+    role: 'Solo project',
+    scope: 'Backend microservices',
+    status: 'Backend project. No public demo.',
+    intro:
+      'Easy-Buy is an e-commerce backend split into eight services. A customer sends an order to the gateway. The order service checks that the customer exists, asks the product service to take the stock out, records the order lines, requests payment, and publishes a confirmation. The notification service picks that up and emails the customer. Keycloak handles login, and the services keep their data in PostgreSQL and MongoDB.',
+    features: [
+      [
+        'Checkout across services',
+        'Creating an order calls the customer and product services, saves the order lines, requests payment, then publishes a Kafka event.',
+      ],
+      [
+        'Stock checked during the purchase',
+        'The product service refuses the order when the quantity is not available, so stock cannot go negative.',
+      ],
+      [
+        'Emails from events',
+        'The notification service consumes order and payment events and sends the matching email template.',
+      ],
+      [
+        'Configuration and discovery',
+        'A config server holds the shared settings and Eureka registers each service, so URLs and ports live in one place.',
+      ],
+    ],
+    architecture:
+      'Requests go through the API gateway, where the Keycloak token check starts. Behind it, each service registers with Eureka and reads its settings from the config server; an order is put together with OpenFeign for the customer lookup and RestTemplate for the product purchase. Payment and order events both go to Kafka, and the notification service turns them into email.',
+    repos: [
+      {
+        label: 'Easy-Buy repository',
+        url: 'https://github.com/bedo-morad/Easy-Buy',
+      },
+    ],
+    screenshot: null,
+  },
+  {
+    slug: 'bookverse',
+    diagram: 'bookverse',
+    name: 'BookVerse',
+    category: 'Book sharing',
+    summary:
+      "A social library. Members share their shelves, borrow each other's books, and return them once the owner approves.",
+    tech: ['Spring Boot', 'Angular', 'PostgreSQL', 'Spring Security', 'JWT'],
+    role: 'Solo project',
+    scope: 'Backend and Angular interface',
+    status: 'Prototype. No public demo.',
+    intro:
+      "BookVerse is a social library. Members mark the books they are willing to lend, and other members borrow them. Once a book is out it leaves the owner's collection and stays out until the owner approves the return. Signing up sends an activation email, and nothing on the site works until that link is opened.",
+    features: [
+      [
+        'Accounts with email activation',
+        'Registration sends a link. The account cannot sign in until it is opened.',
+      ],
+      [
+        'Lending and borrowing',
+        'A member marks a book as shared, and it shows up in the collection other members can borrow from.',
+      ],
+      [
+        'Returns need approval',
+        'The reader marks the book as returned, and the owner approves before it becomes available again.',
+      ],
+      [
+        'Feedback on shared books',
+        'Members can leave feedback on books that have been shared.',
+      ],
+    ],
+    architecture:
+      'The Angular app talks to a Spring Boot REST API. The API issues its own JWTs, and Spring Security checks one on every request. JPA maps the entities to PostgreSQL. Docker Compose brings up the database and MailDev, which catches the activation emails while you develop.',
+    repos: [
+      {
+        label: 'BookVerse repository',
+        url: 'https://github.com/bedo-morad/BookVerse',
+      },
+    ],
+    screenshot: null,
   },
   {
     slug: 'heimdall',

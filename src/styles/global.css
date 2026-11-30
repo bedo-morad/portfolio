@@ -346,16 +346,12 @@ html[data-theme='dark'] .sun-icon {
     inset -10px -12px 22px #8e86aa30,
     0 20px 30px -20px #5e537c80;
 }
-.identity-letters {
-  font-size: 83px;
-  font-weight: 600;
-  letter-spacing: -8px;
-  color: #464057;
-  line-height: 1;
-  padding-bottom: 9px;
-}
-.identity-letters > span {
-  color: #70618f;
+.identity-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
 }
 .identity-bracket {
   font-size: 43px;
@@ -424,12 +420,6 @@ html[data-theme='dark'] .identity-disc {
   box-shadow:
     inset 3px 3px 12px #ffffff15,
     0 20px 30px -20px #0008;
-}
-html[data-theme='dark'] .identity-letters {
-  color: #f0eaff;
-}
-html[data-theme='dark'] .identity-letters > span {
-  color: #b4a1df;
 }
 html[data-theme='dark'] .identity-bracket {
   color: #b1a6c5;
