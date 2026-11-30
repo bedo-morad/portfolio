@@ -92,11 +92,26 @@ test('theme changes visually and persists through reload and route navigation', 
   expect(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor)).toBe(darkBackground);
 });
 
+test('project gallery uses the agreed project order', async ({ page }) => {
+  await page.goto('/#projects');
+  const labels = await page
+    .getByRole('region', { name: 'Project gallery' })
+    .getByRole('link')
+    .evaluateAll(links => links.map(link => link.getAttribute('aria-label')));
+  expect(labels).toEqual([
+    'Explore Masa2o-Ta7ady',
+    'Explore SwiftChat',
+    'Explore Easy-Buy',
+    'Explore BookVerse',
+    'Explore Heimdall',
+  ]);
+});
+
 test('gallery advances to the last project and can return to the beginning', async ({ page }) => {
   await page.goto('/#projects');
   const previous = page.getByRole('button', { name: 'Previous projects' });
   const next = page.getByRole('button', { name: 'Next projects' });
-  const first = page.getByRole('link', { name: 'Explore BookVerse', exact: true });
+  const first = page.getByRole('link', { name: 'Explore Masa2o-Ta7ady', exact: true });
   await expect(previous).toBeDisabled();
   const initialX = (await first.boundingBox())!.x;
   await next.click();
