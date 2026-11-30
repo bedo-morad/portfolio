@@ -14,8 +14,10 @@ const asset = (...parts) => pathToFileURL(path.join(root, ...parts)).href;
 const file = (...parts) => path.join(root, ...parts);
 
 // Inlined because a page created with setContent cannot load file:// subresources.
-const portrait = await readFile(file('public/images/abdelrahman-mosad.jpg'));
-const portraitData = `data:image/jpeg;base64,${portrait.toString('base64')}`;
+const portrait = await readFile(
+  file('public/images/abdelrahman-mosad-transparent.png'),
+);
+const portraitData = `data:image/png;base64,${portrait.toString('base64')}`;
 
 const html = `<!doctype html>
 <html>

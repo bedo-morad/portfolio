@@ -64,7 +64,7 @@ The site is statically rendered, so every page reaches a crawler as complete HTM
 - `@astrojs/sitemap` writes `sitemap-index.xml` at build time, and `public/robots.txt` points crawlers at it.
 - JSON-LD describes the person (`Person`, `WebSite`, `ProfilePage`) and each project (`CreativeWork`) from the same props as the meta tags.
 - `public/og.jpg` is the 1200×630 link-preview card. Regenerate it with `npm run og` after changing the portrait or the role line.
-- `public/images/abdelrahman-mosad.jpg` is the portrait used by the hero, the preview card, and the structured data.
+- `public/images/abdelrahman-mosad-transparent.png` is the portrait used by the hero, the preview card, and the structured data.
 - `public/cv.pdf` is the stable CV address. Copies remain at the two older filenames so links already indexed by search engines keep resolving.
 - `scripts/indexnow.mjs` submits the sitemap URLs to IndexNow on Render builds only. Google ignores IndexNow and relies on the sitemap plus Search Console instead.
 
