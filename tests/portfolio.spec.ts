@@ -19,7 +19,7 @@ test('homepage renders its main content', async ({ page }) => {
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Abdelrahman Mosad.', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download CV', exact: true })).toHaveAttribute('href', '/Abdelrahman%20Mosad%20-%20Full-Stack%20Developer.pdf');
+  await expect(page.getByRole('link', { name: 'Download CV', exact: true })).toHaveAttribute('href', '/cv.pdf');
 });
 
 for (const [slug, name] of projectRoutes) {
@@ -160,4 +160,52 @@ test('copy email failure offers the address for manual copying', async ({ page }
   await expect(page.getByRole('status')).toHaveText('Copy unavailable. Select and copy the email address.');
   expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('bodymosad67@gmail.com');
   await expect(page.getByRole('link', { name: 'bodymosad67@gmail.com' })).toHaveAttribute('href', 'mailto:bodymosad67@gmail.com');
+});
+
+test('pages declare canonical, social metadata, and absolute preview images', async ({ page }) => {
+  for (const path of ['/', ...projectRoutes.map(([slug]) => `/projects/${slug}/`)]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://abdalrahman.tech${path}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://abdalrahman.tech${path}`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://abdalrahman.tech/og.jpg');
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  }
+  await page.goto('/projects/bookverse/');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+});
+
+test('robots.txt and the sitemap advertise every page on the production host', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://abdalrahman.tech/sitemap-index.xml');
+
+  const sitemapIndex = await request.get('/sitemap-index.xml');
+  expect(sitemapIndex.status()).toBe(200);
+  expect(await sitemapIndex.text()).toContain('https://abdalrahman.tech/sitemap-0.xml');
+
+  const sitemap = await request.get('/sitemap-0.xml');
+  const urls = (await sitemap.text()).match(/<loc>[^<]+<\/loc>/g) ?? [];
+  expect(urls).toHaveLength(1 + projectRoutes.length);
+  expect(urls.every(url => url.startsWith('<loc>https://abdalrahman.tech/'))).toBe(true);
+});
+
+test('structured data identifies the person and each project', async ({ page }) => {
+  const readGraph = async () => {
+    const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+    return JSON.parse(raw ?? '{}') as { '@graph': Array<Record<string, unknown>> };
+  };
+
+  await page.goto('/');
+  const home = await readGraph();
+  const person = home['@graph'].find(node => node['@type'] === 'Person');
+  expect(person?.name).toBe('Abdelrahman Mosad');
+  expect(person?.alternateName).toContain('Abdalrahman Mosad');
+  expect(person?.sameAs).toContain('https://github.com/bedo-morad');
+  expect(home['@graph'].some(node => node['@type'] === 'ProfilePage')).toBe(true);
+
+  await page.goto('/projects/easy-buy/');
+  const project = await readGraph();
+  const work = project['@graph'].find(node => node['@type'] === 'CreativeWork');
+  expect(work?.name).toBe('Easy-Buy');
+  expect(work?.codeRepository).toBe('https://github.com/bedo-morad/Easy-Buy');
 });

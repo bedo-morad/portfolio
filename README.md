@@ -56,6 +56,18 @@ npm run build
 
 `npm run check` runs Astro's diagnostics. `npm run build` generates the static site in `dist/`.
 
+## Search visibility
+
+The site is statically rendered, so every page reaches a crawler as complete HTML. The head layer lives in `src/layouts/Layout.astro`:
+
+- `site` in `astro.config.mjs` is the production origin. Canonical URLs, `og:url`, and the sitemap all derive from it, so change it only when the domain changes.
+- `@astrojs/sitemap` writes `sitemap-index.xml` at build time, and `public/robots.txt` points crawlers at it.
+- JSON-LD describes the person (`Person`, `WebSite`, `ProfilePage`) and each project (`CreativeWork`) from the same props as the meta tags.
+- `public/og.jpg` is the 1200×630 link-preview card. Regenerate it with `npm run og` after changing the portrait or the role line.
+- `public/images/abdelrahman-mosad.jpg` is the portrait used by the hero, the preview card, and the structured data.
+- `public/cv.pdf` is the stable CV address. Copies remain at the two older filenames so links already indexed by search engines keep resolving.
+- `scripts/indexnow.mjs` submits the sitemap URLs to IndexNow on Render builds only. Google ignores IndexNow and relies on the sitemap plus Search Console instead.
+
 ## Browser regression tests
 
 ```sh
