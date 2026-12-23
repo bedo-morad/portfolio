@@ -4,8 +4,8 @@ An English-language portfolio focused on Java and Spring Boot backend projects, 
 
 ## What's in the site
 
-- A homepage with About, experience, education, projects, and contact sections.
-- Five project detail pages with summaries, technology lists, architecture diagrams, source repository links, and a live demo link for Masa2o-Ta7ady.
+- A homepage with projects, About, experience, education, and contact sections.
+- Five project detail pages with summaries, technology lists, architecture diagrams, screenshots where available, source repository links, and a live demo link for Masa2o-Ta7ady.
 - A dark theme by default, a light theme switch, and a downloadable CV.
 - Contact links, including [GitHub](https://github.com/bedo-morad) and [LinkedIn](https://www.linkedin.com/in/abdelrahman-mosad).
 

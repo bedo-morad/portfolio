@@ -17,7 +17,8 @@ const {
 const site = Astro.site ?? new URL('https://abdalrahman.tech');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL('/og.jpg', site).href;
-const portrait = new URL('/images/abdelrahman-mosad-transparent.png', site).href;
+const portrait = new URL('/images/abdelrahman-mosad-transparent.png', site)
+  .href;
 
 const person = {
   '@type': 'Person',
@@ -44,6 +45,7 @@ const person = {
     'Microservices',
     'PostgreSQL',
     'Angular',
+    'React',
     'Docker',
   ],
   sameAs: [
@@ -92,10 +94,10 @@ const structuredData = project
     };
 const navigation = [
   ['Home', 'home'],
+  ['Projects', 'projects'],
   ['About', 'about'],
   ['Experience', 'experience'],
   ['Education', 'education'],
-  ['Projects', 'projects'],
   ['Contact', 'contact'],
 ];
 ---

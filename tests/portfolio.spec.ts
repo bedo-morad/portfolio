@@ -37,8 +37,8 @@ for (const [slug, name] of projectRoutes) {
 test('navigation reaches each homepage section and project pages link back', async ({ page }) => {
   await page.goto('/');
   for (const [name, id] of [
-    ['About', 'about'], ['Experience', 'experience'], ['Education', 'education'],
-    ['Projects', 'projects'], ['Contact', 'contact'], ['Home', 'home'],
+    ['Projects', 'projects'], ['About', 'about'], ['Experience', 'experience'],
+    ['Education', 'education'], ['Contact', 'contact'], ['Home', 'home'],
   ]) {
     const nav = await openNavigation(page);
     await nav.getByRole('link', { name, exact: true }).click();
@@ -90,6 +90,33 @@ test('theme changes visually and persists through reload and route navigation', 
   await page.reload();
   await expect(page.getByRole('button', { name: 'Switch to light theme', exact: true })).toBeVisible();
   expect(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor)).toBe(darkBackground);
+});
+
+test('projects come first after the intro and the navigation follows the page order', async ({ page }) => {
+  await page.goto('/');
+  const order = ['home', 'projects', 'about', 'experience', 'education', 'contact'];
+  expect(await page.locator('main section[id]').evaluateAll(els => els.map(el => el.id))).toEqual(order);
+  expect(await page.locator('[data-section]').evaluateAll(els => els.map(el => (el as HTMLElement).dataset.section))).toEqual(order);
+});
+
+test('project screenshots load with descriptions', async ({ page }) => {
+  for (const slug of ['masa2o-ta7ady', 'swiftchat']) {
+    await page.goto(`/projects/${slug}/`);
+    const images = page.getByRole('region', { name: 'Screenshots' }).getByRole('img');
+    await expect(images).toHaveCount(3);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveAttribute('alt', /\S/);
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('page titles name the stack each project uses', async ({ page }) => {
+  await page.goto('/projects/heimdall/');
+  await expect(page).toHaveTitle('Heimdall | Python project by Abdelrahman Mosad');
+  await page.goto('/projects/swiftchat/');
+  await expect(page).toHaveTitle('SwiftChat | Spring Boot project by Abdelrahman Mosad');
 });
 
 test('project gallery uses the agreed project order', async ({ page }) => {

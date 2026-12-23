@@ -95,6 +95,75 @@ import whatsAppIcon from '../assets/brands/whatsapp.svg?raw';
     </section>
 
     <section
+      id="projects"
+      class="section projects-section"
+      aria-labelledby="projects-title"
+    >
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-title">Projects</h2>
+          <p>Backend systems and the interfaces that use them.</p>
+        </div>
+        <div class="gallery-controls">
+          <button
+            class="gallery-prev icon-button"
+            aria-label="Previous projects"
+            aria-controls="project-gallery"
+            disabled
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            class="gallery-next icon-button"
+            aria-label="Next projects"
+            aria-controls="project-gallery"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+      <div
+        class="project-gallery"
+        id="project-gallery"
+        tabindex="0"
+        role="region"
+        aria-label="Project gallery"
+      >
+        <div class="project-track">
+          {projects.map((project) => (
+            <article class={`project-card ${project.slug}`}>
+              <a
+                class="project-card-link"
+                href={`/projects/${project.slug}/`}
+                aria-label={`Explore ${project.name}`}
+              >
+                <div class="project-card-copy">
+                  <p class="project-category">{project.category}</p>
+                  {project.demo && (
+                    <span class="project-demo-badge">Live demo</span>
+                  )}
+                  <h3>{project.name}</h3>
+                  <p class="project-summary">{project.summary}</p>
+                  <ul
+                    class="tech-list"
+                    aria-label={`${project.name} technologies`}
+                  >
+                    {project.tech.slice(0, 4).map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <span class="project-detail-link">
+                    Explore project <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section
       id="about"
       class="section about-section"
       aria-labelledby="about-title"
@@ -110,7 +179,8 @@ import whatsAppIcon from '../assets/brands/whatsapp.svg?raw';
           Data JPA. I've stored data in PostgreSQL, MongoDB, MySQL, and SQL
           Server, passed messages between services with Kafka, and handled auth
           with Keycloak or JWT. Docker Compose gets a project running on a
-          machine that isn't mine, and Angular or Flutter covers the interface.
+          machine that isn't mine, and Angular, React, or Flutter covers the
+          interface.
         </p>
         <p>
           I served in the military from April 2025 to June 2026, which is the
@@ -207,75 +277,6 @@ import whatsAppIcon from '../assets/brands/whatsapp.svg?raw';
             <p class="organization">MTI University</p>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section
-      id="projects"
-      class="section projects-section"
-      aria-labelledby="projects-title"
-    >
-      <div class="section-heading">
-        <div>
-          <h2 id="projects-title">Projects</h2>
-          <p>Backend systems and the interfaces that use them.</p>
-        </div>
-        <div class="gallery-controls">
-          <button
-            class="gallery-prev icon-button"
-            aria-label="Previous projects"
-            aria-controls="project-gallery"
-            disabled
-          >
-            <span aria-hidden="true">←</span>
-          </button>
-          <button
-            class="gallery-next icon-button"
-            aria-label="Next projects"
-            aria-controls="project-gallery"
-          >
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-      <div
-        class="project-gallery"
-        id="project-gallery"
-        tabindex="0"
-        role="region"
-        aria-label="Project gallery"
-      >
-        <div class="project-track">
-          {projects.map((project) => (
-            <article class={`project-card ${project.slug}`}>
-              <a
-                class="project-card-link"
-                href={`/projects/${project.slug}/`}
-                aria-label={`Explore ${project.name}`}
-              >
-                <div class="project-card-copy">
-                  <p class="project-category">{project.category}</p>
-                  {project.demo && (
-                    <span class="project-demo-badge">Live demo</span>
-                  )}
-                  <h3>{project.name}</h3>
-                  <p class="project-summary">{project.summary}</p>
-                  <ul
-                    class="tech-list"
-                    aria-label={`${project.name} technologies`}
-                  >
-                    {project.tech.slice(0, 4).map((t) => (
-                      <li>{t}</li>
-                    ))}
-                  </ul>
-                  <span class="project-detail-link">
-                    Explore project <span aria-hidden="true">↗</span>
-                  </span>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
 
