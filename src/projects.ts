@@ -39,6 +39,14 @@ export const projects: readonly Project[] = [
         'Question management',
         'Add questions by hand or import a JSON pack. The importer previews the rows and lets you fix or drop bad entries before saving, and admin mode unlocks editing and deleting.',
       ],
+      [
+        'A wheel for the next game',
+        'Spin it to pick a game at random. Games can be taken off the wheel, and the round is saved in the browser.',
+      ],
+      [
+        'Installs like an app',
+        'The referee can add it to the home screen and open it from there, without the browser bar.',
+      ],
     ],
     architecture:
       'The referee screen is Angular, calling a Spring Boot API. Each game sits behind its own controller and service, reading questions from PostgreSQL through JPA, with Flyway applying the schema on startup. Scores, the picked list, and the wheel state live in the browser, so the server only serves questions.',
@@ -52,11 +60,32 @@ export const projects: readonly Project[] = [
       label: 'Play Masa2o-Ta7ady',
       url: 'https://ta7ady.abdalrahman.tech',
     },
-    screenshot: {
-      src: '/images/masa2o-main-menu.png',
-      alt: 'Masa2o-Ta7ady main menu from the football game-night application.',
+    screenshots: {
       source:
-        'https://github.com/bedo-morad/Masa2o-Ta7ady/blob/master/docs/screenshots/main-menu.png',
+        'https://github.com/bedo-morad/Masa2o-Ta7ady/tree/master/docs/screenshots',
+      items: [
+        {
+          src: '/images/masa2o-main-menu.png',
+          alt: 'Main menu with the ten games.',
+          caption: 'The main menu',
+          width: 620,
+          height: 900,
+        },
+        {
+          src: '/images/masa2o-risk.png',
+          alt: 'Risk board with four categories, questions worth 5 to 40 points, and power cards for each team.',
+          caption: 'Risk',
+          width: 630,
+          height: 649,
+        },
+        {
+          src: '/images/masa2o-game-wheel.png',
+          alt: 'Wheel with all ten games next to the list of games still on it.',
+          caption: 'The wheel that picks the next game',
+          width: 1200,
+          height: 1000,
+        },
+      ],
     },
   },
   {
@@ -65,7 +94,7 @@ export const projects: readonly Project[] = [
     name: 'SwiftChat',
     category: 'Real-time messaging',
     summary:
-      'One-to-one chat with real-time messages, image attachments, and emoji over WebSockets.',
+      'One-to-one chat with real-time messages over WebSockets, plus voice messages, images, and emoji.',
     tech: [
       'Spring Boot',
       'Angular',
@@ -73,12 +102,13 @@ export const projects: readonly Project[] = [
       'Keycloak',
       'STOMP',
       'WebSockets',
+      'Flyway',
     ],
     role: 'Solo project',
     scope: 'Backend and Angular interface',
     status: 'Designed for local development. No public demo.',
     intro:
-      'SwiftChat is a one-to-one messaging app. You sign in through Keycloak, pick a conversation from the sidebar, and messages arrive without a refresh. Images upload to the backend and are served back in the thread.',
+      'SwiftChat is a one-to-one messaging app. You sign in through Keycloak, pick a conversation from the sidebar, and messages arrive without a refresh. Images and voice messages upload to the backend and are served back in the thread.',
     features: [
       [
         'Per-user message delivery',
@@ -86,7 +116,15 @@ export const projects: readonly Project[] = [
       ],
       [
         'Presence and read state',
-        'The conversation list shows who is online and how many messages are unread. A message shows as sent, then seen, once the other person opens the thread.',
+        'The conversation list shows who is online and how many messages are unread, and it can be filtered to unread or favorite chats. In a thread you can see when the other person is typing, and when they have seen your message.',
+      ],
+      [
+        'Voice messages',
+        'Record in the browser and play it back in the thread, with a waveform to seek through and a speed setting. Recordings are WebM with Opus audio, so Safari needs version 18.4 or later.',
+      ],
+      [
+        'Edit, delete, and pin',
+        'You can edit your own text messages and delete anything you sent. Either person can pin one message, and tapping the banner jumps to it.',
       ],
       [
         'Images and emoji',
@@ -98,18 +136,40 @@ export const projects: readonly Project[] = [
       ],
     ],
     architecture:
-      "Keycloak authenticates the browser, and the backend syncs the user on first login. The client keeps a STOMP subscription over SockJS for notifications and uses bearer-token REST for everything else. Messages live in PostgreSQL and attachments are written to local storage. The Angular services and models are generated from the API's OpenAPI document with ng-openapi-gen.",
+      'Keycloak authenticates the browser, and the backend syncs the user on first login. The client keeps a STOMP subscription over SockJS for notifications and typing indicators, and uses bearer-token REST for everything else. The API checks that you belong to a chat before you can read it or post in it, and takes the sender from your login. Messages live in PostgreSQL, with Flyway managing the schema, and attachments are written to local storage.',
     repos: [
       {
         label: 'SwiftChat repository',
         url: 'https://github.com/bedo-morad/SwiftChat',
       },
     ],
-    screenshot: {
-      src: '/images/swiftchat-workspace.png',
-      alt: 'SwiftChat workspace with a conversation list and welcome screen.',
+    screenshots: {
       source:
-        'https://github.com/bedo-morad/SwiftChat/blob/master/docs/screenshots/workspace.png',
+        'https://github.com/bedo-morad/SwiftChat/tree/master/docs/screenshots',
+      items: [
+        {
+          src: '/images/swiftchat-conversation.png',
+          alt: 'A SwiftChat conversation with a shared photo, text replies, and seen ticks.',
+          caption: 'A conversation',
+          width: 1440,
+          height: 900,
+          wide: true,
+        },
+        {
+          src: '/images/swiftchat-workspace.png',
+          alt: 'SwiftChat conversation list with an unread badge, before a chat is opened.',
+          caption: 'The conversation list',
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: '/images/swiftchat-emoji-picker.png',
+          alt: 'Emoji picker open above the message box.',
+          caption: 'The emoji picker',
+          width: 1440,
+          height: 900,
+        },
+      ],
     },
   },
   {
@@ -159,7 +219,7 @@ export const projects: readonly Project[] = [
         url: 'https://github.com/bedo-morad/Easy-Buy',
       },
     ],
-    screenshot: null,
+    screenshots: null,
   },
   {
     slug: 'bookverse',
@@ -200,7 +260,7 @@ export const projects: readonly Project[] = [
         url: 'https://github.com/bedo-morad/BookVerse',
       },
     ],
-    screenshot: null,
+    screenshots: null,
   },
   {
     slug: 'heimdall',
@@ -249,7 +309,7 @@ export const projects: readonly Project[] = [
         url: 'https://github.com/bedo-morad/Heimdall-App',
       },
     ],
-    screenshot: null,
+    screenshots: null,
   },
 ];
 
@@ -260,7 +320,7 @@ for (const project of projects) {
     throw new Error(`Duplicate project slug: ${project.slug}`);
   }
   slugs.add(project.slug);
-  if (project.screenshot && !project.screenshot.alt.trim()) {
+  if (project.screenshots?.items.some((item) => !item.alt.trim())) {
     throw new Error(`Missing screenshot description: ${project.slug}`);
   }
 }

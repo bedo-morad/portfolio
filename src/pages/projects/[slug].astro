@@ -17,10 +17,13 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const stack = project.tech.includes('Spring Boot')
+  ? 'Spring Boot'
+  : project.tech[0];
 ---
 
 <Layout
-  title={`${project.name} | Spring Boot project by Abdelrahman Mosad`}
+  title={`${project.name} | ${stack} project by Abdelrahman Mosad`}
   description={project.summary}
   project={project}
 >
@@ -90,36 +93,36 @@ const { project } = Astro.props;
       </div>
     </section>
 
-    {project.screenshot && (
-      <section class="screenshot-section" aria-labelledby="interface-title">
+    {project.screenshots && (
+      <section class="screenshot-section" aria-labelledby="screenshots-title">
         <div class="section-heading">
-          <h2 id="interface-title">Interface</h2>
+          <h2 id="screenshots-title">Screenshots</h2>
           <a
             class="text-link"
-            href={project.screenshot.source}
+            href={project.screenshots.source}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Repository source <span aria-hidden="true">↗</span>
+            See them on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <figure
-          class:list={[
-            'project-screenshot',
-            { portrait: project.slug === 'masa2o-ta7ady' },
-          ]}
-        >
-          <img
-            src={project.screenshot.src}
-            alt={project.screenshot.alt}
-            loading="lazy"
-            width={project.slug === 'masa2o-ta7ady' ? 572 : 1440}
-            height={project.slug === 'masa2o-ta7ady' ? 835 : 900}
-          />
-          <figcaption>
-            Screenshot from the public {project.name} repository.
-          </figcaption>
-        </figure>
+        <div class="project-screenshots">
+          {project.screenshots.items.map((item) => (
+            <figure
+              class:list={{ wide: item.wide }}
+              style={`--ratio: ${item.width / item.height}`}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                width={item.width}
+                height={item.height}
+              />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     )}
 

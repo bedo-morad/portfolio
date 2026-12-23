@@ -438,7 +438,7 @@ html[data-theme='dark'] .identity-bracket {
   margin-top: 15px;
   font-size: 15px;
 }
-.about-section {
+.projects-section {
   padding-top: 79px;
 }
 .about-copy > p {
@@ -743,7 +743,7 @@ html[data-theme='dark'] .contact-panel {
   .section {
     padding-top: 115px;
   }
-  .about-section {
+  .projects-section {
     padding-top: 85px;
   }
 }
@@ -925,7 +925,7 @@ html[data-theme='dark'] .contact-panel {
     font-size: 37px;
     letter-spacing: -1.3px;
   }
-  .about-section {
+  .projects-section {
     padding-top: 66px;
   }
   .about-copy > p {

@@ -12,7 +12,16 @@ export type ArchitectureDiagram =
 export interface ProjectScreenshot {
   readonly src: `/images/${string}`;
   readonly alt: string;
+  readonly caption: string;
+  readonly width: number;
+  readonly height: number;
+  /** Takes the full row; the others share a row at equal height. */
+  readonly wide?: boolean;
+}
+
+export interface ProjectScreenshots {
   readonly source: `https://${string}`;
+  readonly items: readonly ProjectScreenshot[];
 }
 
 export interface Project {
@@ -31,5 +40,5 @@ export interface Project {
   readonly repos: readonly ProjectRepository[];
   /** Optional public demo, kept separate from the source repositories. */
   readonly demo?: ProjectRepository;
-  readonly screenshot: ProjectScreenshot | null;
+  readonly screenshots: ProjectScreenshots | null;
 }

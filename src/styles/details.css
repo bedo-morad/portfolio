@@ -302,29 +302,41 @@
   color: var(--accent);
   font-size: 0.8rem;
 }
-.project-screenshot {
-  margin: 0;
+.project-screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
   padding: clamp(10px, 2vw, 20px);
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--surface);
 }
-.project-screenshot img {
+/* Growing by aspect ratio keeps images that share a row at equal height. */
+.project-screenshots figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.project-screenshots .wide {
+  flex-basis: 100%;
+}
+.project-screenshots img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.project-screenshot.portrait img {
-  max-width: 390px;
-  margin-inline: auto;
-}
-.project-screenshot figcaption {
-  margin-top: 14px;
+.project-screenshots figcaption {
+  margin-top: 10px;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   text-align: center;
+}
+@media (max-width: 700px) {
+  .project-screenshots figure {
+    flex-basis: 100%;
+  }
 }
 
 .repository-section {
